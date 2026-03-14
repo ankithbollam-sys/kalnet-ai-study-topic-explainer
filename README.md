@@ -1,40 +1,93 @@
 # KALNET AI Study Topic Explainer
 
-A web application where students enter a study topic and receive a simple AI-generated explanation.
+An AI-powered web application that generates simple, student-friendly explanations for any study topic.
 
-## How AI API was used
+## Features
 
-This project uses **OpenRouter API** with the free `google/gemma-3-4b-it` model. The Next.js API route at `/api/explain` sends the user's topic to OpenRouter and returns a student-friendly explanation.
+- Enter any topic and get an instant AI-generated explanation
+- Clean, responsive UI built with Tailwind CSS
+- Loading state and error handling
+- Example topic quick-fill buttons
 
 ## Tech Stack
 
-- Next.js (App Router) + TypeScript
+- Next.js 15 (App Router)
+- TypeScript
 - Tailwind CSS
-- OpenRouter API (free tier)
-- Deployed on Vercel
+- OpenRouter API (free tier — google/gemma-3-4b-it model)
+- Vercel (deployment)
+
+## How AI API Was Used
+
+This project uses the **OpenRouter API** with the free `google/gemma-3-4b-it` model.
+
+When a student enters a topic:
+
+1. The frontend sends a `POST` request to `/api/explain` with the topic
+2. The Next.js API route calls `lib/aiClient.ts` which sends a prompt to OpenRouter
+3. The prompt instructs the AI to explain the topic in simple, student-friendly terms (80–150 words)
+4. The response is returned to the frontend and displayed in the `ExplanationCard` component
 
 ## Setup Instructions
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/kalnet-ai-explainer
-   cd kalnet-ai-explainer
-   ```
+### 1. Clone the repository
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/ankithbollam-sys/kalnet-ai-study-topic-explainer.git
+cd kalnet-ai-study-topic-explainer
+```
 
-3. Create `.env.local` and add your OpenRouter API key:
-   ```
-   OPENROUTER_API_KEY=your_key_here
-   ```
-   Get a free key at: https://openrouter.ai
+### 2. Install dependencies
 
-4. Run locally:
-   ```bash
-   npm run dev
-   ```
+```bash
+npm install
+```
 
-5. Open http://localhost:3000
+### 3. Get your OpenRouter API key
+
+- Go to https://openrouter.ai
+- Sign up and go to **Keys** → **Create Key**
+- Copy the key (starts with `sk-or-...`)
+
+### 4. Set up environment variables
+
+Create a `.env.local` file in the root:
+
+```
+OPENROUTER_API_KEY=your_openrouter_api_key_here
+```
+
+### 5. Run the development server
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
+## Deployment on Vercel
+
+1. Push this repository to GitHub
+2. Go to https://vercel.com and import the GitHub repo
+3. In the Vercel dashboard, add the environment variable:
+   - `OPENROUTER_API_KEY` = your OpenRouter API key
+4. Click Deploy
+
+## Project Structure
+
+```
+app/
+├── page.tsx              # Main page
+├── layout.tsx            # Root layout
+├── globals.css           # Tailwind base styles
+└── api/
+    └── explain/
+        └── route.ts      # POST /api/explain
+
+components/
+├── TopicInput.tsx        # Topic input field + button
+└── ExplanationCard.tsx   # Displays AI explanation
+
+lib/
+└── aiClient.ts           # OpenRouter API integration
+```
